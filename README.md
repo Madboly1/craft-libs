@@ -393,3 +393,13 @@ Copyright (c) 2026 ArtCraft Team and the craft-libs contributors. Required notic
 
 Bundled fonts, icons, images and other assets keep their own open licenses; each one is listed
 with its author, source and license in [ATTRIBUTION.md](ATTRIBUTION.md).
+
+Fork note
+---------
+
+This is a personal fork of [storytold/craft-libs](https://github.com/storytold/craft-libs) kept at
+the revision the CADR Studio video pipeline pins. It carries one transplanted change: H.264 High 10
+and High 4:2:2 decoding in `craft-video`, contributed by **pderosnepro-cmd** in
+[storytold/craft-libs#1567](https://github.com/storytold/craft-libs/pull/1567). The change is applied
+here on top of the older revision so a pin can take it without moving 2500+ unrelated commits. The
+original MIT / Apache-2.0 licensing and copyright notices are unchanged.
