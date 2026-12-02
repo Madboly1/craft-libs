@@ -1,3 +1,5 @@
+// H.264 High 10 / High 4:2:2 support contributed by pderosnepro-cmd
+// (storytold/craft-libs PR #1567), transplanted into this fork on top of the older revision.
 //! Hand-built bitstreams exercising features libx264 never emits: I_PCM (CAVLC and CABAC), long-term
 //! references, MMCO operations, frame_num gaps and reference list modification. Every picture consists
 //! of I_PCM and P_Skip macroblocks only, so the expected output is known exactly (I_PCM samples are
@@ -791,7 +793,7 @@ fn output_queue_counts_against_the_memory_budget() {
 /// count the budget uses for the incoming SPS's pictures.
 #[test]
 fn a_held_frame_is_charged_at_its_own_size() {
-    let f = crate::h264::decode::picture::Frame::new(0, 0, 2, 3);
+    let f = crate::h264::decode::picture::Frame::new(0, 0, 2, 3, crate::h264::decode::picture::PicFormat::P420_8);
     assert_eq!(f.bytes(), (2 * 3 * 256 + 2 * 2 * 3 * 64) as u64);
 }
 
